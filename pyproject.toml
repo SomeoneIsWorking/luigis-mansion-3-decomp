@@ -1,0 +1,9 @@
+[project]
+name = "luigis-mansion-3-decomp"
+version = "0.1.0"
+description = "Luigi's Mansion 3 1.4.0: symbol map, RE notes and tools"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false

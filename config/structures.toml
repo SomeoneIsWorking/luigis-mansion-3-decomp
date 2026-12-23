@@ -1,0 +1,148 @@
+# Structures the game uses: sizes and field offsets in bytes. "size" is left out where it is not known.
+
+[UserProfileManager]            # *g_user_profile_manager
+hints_given = { at = 0x3893, type = "u8", note = "E. Gadd has given his hints" }
+hud_unlocked = { at = 0x3897, type = "u8", note = "saved as mbHUDUnlocked; 0 in the prologue" }
+money = { at = 0x38f8, type = "u32", note = "saved as mMoneyBalance" }
+
+[Room]                          # *g_current_room
+name_id = { at = 0x40, type = "u32", note = "in the text table" }
+
+[TextTable]                     # *g_text_table
+header = { at = 0, type = "pointer", note = "its u32 at +4 is the count" }
+entries = { at = 8, type = "pointer", note = "{u32 id, u32 place}, sorted by id" }
+text = { at = 0x10, type = "pointer", note = "UTF-16; a place counts letters" }
+
+[GameStateManager]              # *g_game_state_manager
+count = { at = 0, type = "u32" }
+stack = { at = 8, type = "pointer", note = "of State pointers; the top is the last" }
+
+[State]
+requests = { at = 8, type = "pointer", note = "a heap of {u32 1, State *, 0}, 0x18 bytes each, ordered by id" }
+request_count = { at = 0x14, type = "u32" }
+name = { at = 0x30, type = "pointer" }
+id = { at = 0x38, type = "u32" }
+
+[StateMachine]                  # inside the HUD, the menus and the dialogs
+state = { at = 0xf0, type = "pointer", note = "{enter, run, leave} function pointers" }
+owner = { at = 0xf8, type = "pointer" }
+
+[Object]
+type = { at = 0x20, type = "pointer", note = "ObjectType" }
+name_hash = { at = 0x30, type = "u32" }
+handle = { at = 0x34, type = "u32", note = "generation << 17 | index in g_objects" }
+zone = { at = 0x40, type = "u32" }
+matrix = { at = 0x58, type = "pointer", note = "three axes and the position, a vec4 each" }
+
+[ObjectType]
+component_names = { at = 0x20, type = "pointer", note = "an open hash of name hashes" }
+component_places = { at = 0x28, type = "pointer", note = "6 bytes a slot; the first u16 is the component's offset in the object" }
+slots = { at = 0x30, type = "u32" }
+
+[HUD]
+prologue_state = { at = 0x7d08, type = "state", note = "nothing shown; used while hud_unlocked is 0" }
+
+[FrameTimer]                    # g_frame_timer
+frame_seconds = { at = 8, type = "float", note = "at most 0.35" }
+scale = { at = 12, type = "float" }
+scaled_step = { at = 16, type = "float" }
+step = { at = 20, type = "float" }
+
+[RenderCamera]
+view = { at = 8, type = "mat4" }
+projection = { at = 72, type = "mat4", note = "with the anti-aliasing shift" }
+view_projection = { at = 136, type = "mat4", note = "with the shift" }
+inverse_view = { at = 200, type = "mat4" }
+is_main_scene = { at = 648, type = "u8" }
+
+[ScareScraperFloor]             # *g_scarescraper_floor
+rules = { at = 0x40, type = "pointer", note = "cogNetGameRules" }
+seconds_left = { at = 0xf4, type = "float" }
+
+[cogNetGameRules]
+queued = { at = 0x18, type = "u8", note = "already waiting to be sent" }
+seconds_left = { at = 0x28, type = "u32" }
+seconds_passed = { at = 0x2c, type = "u32", note = "times the floor's events; sent in 11 bits" }
+
+[UIHandle]
+size = 72
+count = { at = 0, type = "u32" }
+parts = { at = 8, type = "pointer", note = "16 bytes each, the UIPart pointer first" }
+
+[UIPart]
+size = 24
+kind = { at = 0, type = "u8", note = "low four bits: 2 picture, 4 text, 5 group, 7 nested scene; 0x40 visible" }
+first_child = { at = 2, type = "u8", note = "parts further on; 0 for none" }
+next_sibling = { at = 3, type = "u8", note = "parts further on; 0 for none" }
+node = { at = 8, type = "pointer", note = "UINode" }
+key = { at = 16, type = "pointer", note = "the key in use" }
+
+[UINode]
+parent = { at = 16, type = "pointer" }
+changed = { at = 24, type = "u16", note = "1 place and size, 0x10 opacity, 0x20 shown or hidden" }
+changed_below = { at = 28, type = "u8", note = "0x80 on the node and every parent" }
+screen_scale_x = { at = 56, type = "float" }
+screen_scale_y = { at = 76, type = "float" }
+screen_place = { at = 104, type = "vec3", note = "of a text the corner of its box" }
+
+[UIKey]                         # a group's ends at 0x48, a picture's at 0x70
+part = { at = 0, type = "u32", note = "the hash of the part's name" }
+time = { at = 8, type = "float" }
+sets = { at = 12, type = "u32", note = "which fields the key sets, and the kind of part" }
+place = { at = 16, type = "vec3" }
+turn = { at = 28, type = "vec3" }
+scale = { at = 40, type = "vec3" }
+pivot = { at = 52, type = "vec3" }
+picture_opacity = { at = 64, type = "float" }
+picture_colour = { at = 72, type = "vec3" }
+text_string = { at = 88, type = "pointer", note = "UTF-16" }
+text_colour = { at = 128, type = "vec4" }
+text_box = { at = 144, type = "vec2" }
+text_name = { at = 156, type = "u32", note = "the hash of a text" }
+text_kind = { at = 160, type = "u8", note = "1 = text_string, 3 = a string object several parts share" }
+text_align = { at = 162, type = "u8", note = "0x14 left, 0x15 centre, 0x16 right" }
+
+[UIString]                      # a string object that texts of kind 3 share
+first_reader = { at = 16, type = "pointer", note = "a UIKey; the next reader is at +96 of it" }
+
+[SettingsList]
+hints_off = { at = 3104, type = "u8" }
+chosen_plate = { at = 3400, type = "u32" }
+next = { at = 3404, type = "u32" }
+open_page_state = { at = 3616, type = "state" }
+plates = { at = 576, type = "SettingsPlate[3]", note = "1000 bytes apart" }
+
+[SettingsPlate]                 # offsets from the plate's start
+size = 1000
+part = { at = 0, type = "pointer" }
+name_hash = { at = 12, type = "u32" }
+label = { at = 64, type = "UIHandle" }
+label_red_look = { at = 136, type = "UIHandle", note = "a second layer over the first" }
+value = { at = 352, type = "UIHandle" }
+less = { at = 424, type = "UIHandle" }
+more = { at = 496, type = "UIHandle" }
+
+[ControlsPage]                  # g_controls_page
+layouts = { at = 368, type = "UIHandle" }
+tab_left = { at = 440, type = "UIHandle" }
+tab_right = { at = 512, type = "UIHandle" }
+titles = { at = 800, type = "UIHandle", note = "one a layout, 0x8b8 bytes apart" }
+rows = { at = 9792, type = "ControlsRow[3]" }
+chosen_row = { at = 12184, type = "u32" }
+layout = { at = 12192, type = "u32", note = "which pad's picture is on the page" }
+
+[ControlsRow]                   # offsets from the row's start
+size = 856
+part = { at = 0, type = "pointer" }
+name_hash = { at = 12, type = "u32" }
+label = { at = 64, type = "UIHandle" }
+label_red_look = { at = 136, type = "UIHandle" }
+value = { at = 208, type = "UIHandle" }
+less = { at = 280, type = "UIHandle" }
+more = { at = 352, type = "UIHandle" }
+
+[CoopDialog]                    # g_coop_dialog
+text = { at = 352, type = "UIHandle" }
+text_red_look = { at = 424, type = "UIHandle" }
+state = { at = 1112, type = "u32", note = "0 closed, 1 opening, 4 closing" }
+yes_name_hash = { at = 1564, type = "u32", note = "the Co-op plate" }

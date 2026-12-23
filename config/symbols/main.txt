@@ -1,0 +1,108 @@
+Archive_Unload = 0x0001e6f0; // type:func x0 = the archive, w1 = later (1) or now (0); vtable 0x1692190 +0x18
+screen_aspect = 0x00067be0; // type:func returns the screen's width / height in s0; the first call sets the screen settings up
+LevelMenu_start_level = 0x0007ef60; // type:func the level menu's start: a request into the top state's heap
+current_floor = 0x0008a1c0; // type:func 0 = B2, 1 = B1, 2 = 1F ... 16 = 15F; asks nothing about whether Luigi exists
+CoopDialog_run = 0x000a19c0; // type:func x0 = the dialog, once a frame
+CoopDialog_event = 0x000a1df0; // type:func x0 = the dialog, w2 = the plate's name hash, w3 = what happened (4 = pressed)
+CoopDialog_open = 0x000a38a0; // type:func x0 = the dialog
+ControlsPage_close = 0x000a49d0; // type:func x0 = the page
+ControlsPage_enter = 0x000a4a20; // type:func x0 = the page; fills the rows and finds which pad's picture is on it
+ControlsPage_run = 0x000a4be0; // type:func x0 = the page, once a frame
+ControlsPage_move = 0x000a4ef0; // type:func x0 = the page, w2 = 0 left, 1 right, 2 up, 3 down; returns the chosen row's name hash
+ControlsPage_event = 0x000a5160; // type:func x0 = the page, w3 = what happened (4 = pressed)
+ControlsPage_refresh = 0x000a5480; // type:func x0 = the page; fills the rows again
+SettingsPage_open = 0x000a7440; // type:func the base class of the Settings pages
+ControlsPage_fill_a = 0x000a7c80; // type:func fills Settings > Controls
+SettingsPage_fill_row = 0x000a9510; // type:func fills row n; three texts, their hashes from a table by the kind of page
+ControlsPage_fill_b = 0x000b5840; // type:func fills Settings > Controls
+HUD_show = 0x000cf8f0; // type:func x0 = the HUD; its shown state, a level's start or the pause menu closed
+HUD_put_away = 0x000cf9d0; // type:func x0 = the HUD; the pause menu opened
+current_room_name = 0x0010d500; // type:func the name of the room Luigi is in
+SettingsList_run_opening = 0x00161630; // type:func x0 = the list, a state's frame
+SettingsList_run_open = 0x00161820; // type:func x0 = the list, a state's frame
+SettingsList_move = 0x00161ab0; // type:func x0 = the list, w2 = the way; returns the chosen plate's name hash
+SettingsList_event = 0x00161be0; // type:func x0 = the list, w2 = the plate's name hash, w3 = what happened (4 = pressed)
+SettingsList_run_away_a = 0x00161f50; // type:func x0 = the list, a state's frame while a page is over it
+SettingsList_run_away_b = 0x00162150; // type:func x0 = the list, a state's frame while a page is over it
+SettingsList_run_closing = 0x001623d0; // type:func x0 = the list, a state's frame
+SettingsList_open = 0x001629e0; // type:func x0 = the list
+SettingsListA_plates_stand = 0x00163870; // type:func how the plates stand: 1 and 4 all three, 2 and 3 without the third
+SettingsListA_third_missing = 0x00163e60; // type:func whether the third plate is missing
+SettingsListB_plates_stand = 0x00164b90; // type:func how the plates stand: 1 and 4 all three, 2 and 3 without the third
+SettingsListB_third_missing = 0x001651c0; // type:func whether the third plate is missing
+SettingsListC_plates_stand = 0x001660a0; // type:func how the plates stand: 1 and 4 all three, 2 and 3 without the third
+SettingsListC_third_missing = 0x00166a00; // type:func whether the third plate is missing
+SettingsListD_plates_stand = 0x00167850; // type:func how the plates stand: 1 and 4 all three, 2 and 3 without the third
+SettingsListD_third_missing = 0x00167de0; // type:func whether the third plate is missing
+GrabComponent_set_state = 0x00201600; // type:func x0 = the component, w1 = the state, w2 = 1; state 8 is a struggle won
+MimicChest_may_spit = 0x00207920; // type:func script native 4199; answers once the component has left state 7
+cogSpawner_Spawn = 0x002e4980; // type:func x0 = the cogSpawner; returns the new object's handle
+Luigi_object_handle = 0x00356e90; // type:func x0 = *g_luigi; returns the handle of Luigi's object
+trap_release_seconds = 0x003a65d0; // type:func script native 3240; returns s0, 15 to 45 at random with one console, longer with more
+TAA_jitter = 0x00442a40; // type:func returns the projection's shift in s0, s1; 8 phases at 1920x1080
+TemporalAAResolve = 0x004434b0; // type:func asks TAA_jitter for the shift of the frame
+RenderManager_RenderFrame = 0x00464920; // type:func
+SkinJob_aabb = 0x004dae80; // type:func 1 to 4 bones, with a bounding box; vtable slot 0x16be7a8
+SkinJob_morph = 0x004dffd0; // type:func one morph target; vtable slot 0x16be958
+SkinJob_ffd_aabb = 0x00520aa0; // type:func 1 to 4 bones and a 4x4x4 Bezier lattice, with a bounding box; vtable slot 0x16bf9a8
+SkinJob = 0x005ae930; // type:func 1 to 4 bones; vtable slot 0x16c0ba8
+SkinJob_ffd = 0x005f24f0; // type:func 1 to 4 bones and a 4x4x4 Bezier lattice; vtable slot 0x16c1d78
+RenderCamera_Update = 0x0067b130; // type:func x0 = the camera
+FE_bundle_unload = 0x0068dfc0; // type:func unloads a front-end bundle, w-argument async
+start_controller_support = 0x00690ab0; // type:func starts the thread that shows the system's controller screen
+ScareScraperFloor_update = 0x006a6f90; // type:func x0 = the floor manager, s0 = seconds; counts the floor's clock down on the host
+GameSimulation_step = 0x00737780; // type:func the simulation's step, 30 times a second
+FrameTimer_Update = 0x0079f320; // type:func the step of game time
+frame_limiter = 0x007a3e70; // type:func reads k_frame_ms and k_limiter_longest_ms every frame
+NISCamera_evaluate = 0x007a5f30; // type:func an animated cutscene's camera; vtable slot 0x16cf270
+JobQueue_try_one = 0x007a91e0; // type:func runs one job if it can; an even result other than 0 means the head waits for its group
+JobGroup_wait = 0x007a9b90; // type:func waits for the group's count at +8 to reach 0
+UIPart_play_animation = 0x007f7cf0; // type:func x0 = the part, w1 = the animation's name hash, w2 = w3 = 1
+UIPart_take_key = 0x007f8fb0; // type:func x0 = a part being opened; copies what its key sets
+UIFocus_choose_first = 0x007fc2f0; // type:func x0 = *(*g_ui_focus + 16), w1 = -1
+UIInput_pressed = 0x007ffd00; // type:func x0 = *g_ui_input, w1 = 0, w2 = the button; returns whether it was just pressed
+UIScene_find = 0x00803c20; // type:func finds parts by a list of name hashes; the text and page functions use it
+UIScene_find_text = 0x00803fc0; // type:func scene, list of name hashes, handle to fill
+UIText_set = 0x008041b0; // type:func x0 = the text's handle, w1 = the hash of a text
+EntityManager_drain_deletions = 0x0094b600; // type:func called from GameSimulation, 30 times a second
+Entity_mark_for_deletion = 0x009501e0; // type:func puts the entity on the ring at EntityManager +0x10
+controller_support_thread = 0x00b5c950; // type:func calls nn::hid::ShowControllerSupport and looks only at success
+nninitStartup = 0x00b5f670; // type:func exported by the module
+k_limiter_longest_ms = 0x013c8e64; // type:data float 350: the longest wait of the game's own limiter
+k_frame_ms = 0x013c94dc; // type:data float 33.33: the frame time aimed for
+k_scarescraper_floor_seconds = 0x014810b0; // type:data float table by the floor's kind: 300, 120 or 600
+k_scarescraper_floor_seconds_most = 0x014810e0; // type:data float table: what a clock picked up can reach
+Archive_vtable = 0x01692190; // type:data
+SettingsPage_vtable = 0x0169bb78; // type:data of one of the four pages; the row filler is at +256
+g_objects = 0x018868e0; // type:data 0x20000 object pointers by the low 17 bits of a handle, then their generations, u16, at +0xffff8
+g_levels = 0x019c7638; // type:data 272 entries of 0x88 bytes: story checkpoints, rooms, test levels
+g_ui_focus = 0x019d0790; // type:data pointer
+g_user_profile_manager = 0x019d0940; // type:data pointer to the UserProfileManager
+g_coop_dialog = 0x019d0c00; // type:data the co-op dialog's object
+g_controls_page = 0x019d0c30; // type:data the Controls page's object
+g_luigi = 0x01bd2cd8; // type:data pointer
+g_current_room = 0x01c68a90; // type:data pointer; +0x40 the id of the room's name
+g_state_ExitApp = 0x01c68be8; // type:data pointer to ExitAppState
+g_state_ShutdownGameplay = 0x01c68c40; // type:data pointer to ShutdownGameplayState
+g_state_RestartGameplay = 0x01c68c98; // type:data pointer to RestartGameplayState
+g_state_LoadProfile = 0x01c68cf0; // type:data pointer to LoadProfileState
+g_state_ReloadCheckpoint = 0x01c68d48; // type:data pointer to ReloadCheckpointState
+g_state_RestartIntoLevelMenu = 0x01c68da0; // type:data pointer to RestartIntoLevelMenuState
+g_state_RestartIntoStartScreen = 0x01c68df8; // type:data pointer to RestartIntoStartScreenState
+g_state_Paused = 0x01c68ec0; // type:data pointer to PausedState
+g_state_StartupLevelMenu = 0x01c690c8; // type:data pointer to StartupLevelMenuState
+g_state_LevelMenu = 0x01c69120; // type:data pointer to LevelMenuState
+g_state_ShutdownLevelMenu = 0x01c69178; // type:data pointer to ShutdownLevelMenuState
+g_state_StartupGameplay = 0x01c69228; // type:data pointer to StartupGameplayState
+g_state_Gameplay = 0x01c69280; // type:data pointer to GameplayState
+g_game_mode = 0x01c69740; // type:data pointer; +0x18 0 story, 1 ScareScraper, 2 ScreamPark; +0x48 the players on this console
+g_net_objects = 0x01c69878; // type:data pointer to the table of objects sent to the other consoles
+g_scarescraper_floor = 0x01c69c60; // type:data pointer to the floor manager; 0 outside the ScareScraper
+g_level_provider = 0x01c705f8; // type:data object; vtable +0x38 choose a level, +0x40 start it
+g_start_in_level_menu = 0x01c70608; // type:data byte; set by user/UseTestLevels of ini/special_build.ini, which the game does not ship
+g_frame_timer = 0x01c73e78; // type:data the FrameTimer
+g_debug_level_menu = 0x01c74780; // type:data pointer to the DebugLevelMenu
+g_ui_input = 0x01c90178; // type:data pointer
+g_text_table = 0x01c90180; // type:data pointer to the text table of the language in use
+g_entity_manager = 0x01ca4dc8; // type:data pointer; +0x10 the ring of entities to delete
+g_game_state_manager = 0x01cea920; // type:data pointer; +0 the count, +8 the stack of states
