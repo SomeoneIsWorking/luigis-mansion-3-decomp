@@ -9,7 +9,7 @@ money = { at = 0x38f8, type = "u32", note = "saved as mMoneyBalance" }
 name_id = { at = 0x40, type = "u32", note = "in the text table" }
 
 [TextTable]                     # *g_text_table
-header = { at = 0, type = "pointer", note = "its u32 at +4 is the count" }
+header = { at = 0, type = "pointer", note = "u32 language, u32 count" }
 entries = { at = 8, type = "pointer", note = "{u32 id, u32 place}, sorted by id" }
 text = { at = 0x10, type = "pointer", note = "UTF-16; a place counts letters" }
 

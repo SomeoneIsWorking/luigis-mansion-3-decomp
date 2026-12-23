@@ -14,6 +14,9 @@ Owns: the parts every screen is made of. Layouts: `UIPart`, `UINode`, `UIKey`, `
   scene loads. A part without a node must not be joined: the next change of the string crashes.
 - The texts of a language are one table, `g_text_table`: ids sorted, each with a place in one block of UTF-16. Buttons in a text are letters
   of the private use area (U+E0A0 to U+E116), drawn by the game's fonts.
+- `TextTable_read` (0x802250) makes the table when its archive (`init`) is read. In the archive the table is u32 language, u32 count, 4 bytes
+  of zeros, the entries, the texts. Languages: 0 en-US, 1 ja, 2 ko, 3 zh-CN, 4 zh-TW, 5 fr-CA, 6 es-US, 7 fr-FR, 8 es-ES, 9 en-GB, 10 de, 11 it, 12 nl.
+  The code looks texts up in place, in dozens of functions.
 - `UIInput_pressed` (0x7ffd00) says whether a button was just pressed; `UIFocus_choose_first` (0x7fc2f0) puts the focus on the first plate.
 
 ## Two looks

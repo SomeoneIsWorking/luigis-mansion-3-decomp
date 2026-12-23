@@ -15,7 +15,7 @@ No game bytes are committed here, and no code lifted from the game. The tool rea
 
 | module | functions | in matched C | named | described by a note |
 |---|---|---|---|---|
-| `main` | 50,258 | 0 (0%) | 70 (0.1393%) | 56 (0.1114%) |
+| `main` | 50,258 | 0 (0%) | 71 (0.1413%) | 57 (0.1134%) |
 
 ## Layout
 

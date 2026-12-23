@@ -61,6 +61,7 @@ UIPart_play_animation = 0x007f7cf0; // type:func x0 = the part, w1 = the animati
 UIPart_take_key = 0x007f8fb0; // type:func x0 = a part being opened; copies what its key sets
 UIFocus_choose_first = 0x007fc2f0; // type:func x0 = *(*g_ui_focus + 16), w1 = -1
 UIInput_pressed = 0x007ffd00; // type:func x0 = *g_ui_input, w1 = 0, w2 = the button; returns whether it was just pressed
+TextTable_read = 0x00802250; // type:func a text table of an archive becomes a TextTable (returned); a language's own is kept in g_text_table
 UIScene_find = 0x00803c20; // type:func finds parts by a list of name hashes; the text and page functions use it
 UIScene_find_text = 0x00803fc0; // type:func scene, list of name hashes, handle to fill
 UIText_set = 0x008041b0; // type:func x0 = the text's handle, w1 = the hash of a text
